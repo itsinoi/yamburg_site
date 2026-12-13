@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Бильярдный клуб «Ямбург» в Кингисеппе. Русский бильярд, пул, бар и бронирование столов.">
+  <title>БК «Ямбург» — бильярдный клуб в Кингисеппе</title>
+  <style>
+    :root {
+      --bg: #101713;
+      --panel: #18221c;
+      --panel-2: #202b23;
+      --green: #1d6848;
+      --green-light: #2b8a60;
+      --gold: #c7a86a;
+      --cream: #eee8d8;
+      --muted: #aeb8ae;
+      --line: rgba(238,232,216,.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--cream);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(16,23,19,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.12em; }
+    .brand img { width:54px; height:54px; object-fit:contain; border-radius:50%; }
+    .brand span { font-size:14px; }
+    .links { display:flex; gap:25px; align-items:center; color:#d5d9d1; font-size:13px; }
+    .links a:hover { color:var(--gold); }
+    .nav-cta, .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border-radius:999px; padding:13px 21px; font-weight:700; font-size:13px;
+      transition:.2s ease; border:1px solid transparent;
+    }
+    .nav-cta, .btn-primary { background:var(--green); color:#fff; }
+    .nav-cta:hover, .btn-primary:hover { background:var(--green-light); transform:translateY(-2px); }
+    .btn-outline { border-color:rgba(199,168,106,.65); color:var(--cream); }
+    .btn-outline:hover { background:rgba(199,168,106,.12); }
+    .hero { min-height:620px; display:grid; align-items:center; position:relative; overflow:hidden; }
+    .hero::before {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg, rgba(8,14,10,.94) 0%, rgba(8,14,10,.76) 43%, rgba(8,14,10,.15) 100%),
+                 linear-gradient(0deg, var(--bg), transparent 25%);
+      z-index:1;
+    }
+    .hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+    .hero-content { position:relative; z-index:2; max-width:650px; padding:90px 0 110px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:11px; font-weight:700; }
+    h1 { display:inline-block; max-width:100%; font-size:clamp(44px, 7vw, 82px); line-height:.98; letter-spacing:-.045em; margin:18px 0 22px; padding:17px 20px 19px; border:1px solid rgba(199,169,104,.72); border-radius:10px; background:rgba(12,16,13,.36); text-shadow:0 2px 14px rgba(0,0,0,.55); box-shadow:0 8px 28px rgba(0,0,0,.16); }
+    h1 span { color:var(--gold); }
+    .hero p { color:#d4d8d0; max-width:510px; font-size:17px; margin:0 0 30px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-note { margin-top:42px; color:#d0d5ce; font-size:12px; letter-spacing:.08em; }
+    .hero-note b { color:var(--gold); font-weight:700; }
+    section { padding:88px 0; }
+    .section-head { max-width:650px; margin-bottom:38px; }
+    .section-head h2 { font-size:clamp(30px,4vw,48px); line-height:1.08; margin:12px 0; letter-spacing:-.035em; }
+    .section-head p { color:var(--muted); margin:0; }
+    .quote { background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:54px 0; }
+    blockquote { margin:0; max-width:900px; font-family:Georgia,serif; font-size:clamp(23px,3.4vw,39px); line-height:1.35; }
+    blockquote::before { content:"“"; color:var(--gold); font-size:1.5em; vertical-align:-.2em; margin-right:8px; }
+    .quote cite { display:block; margin-top:18px; color:var(--gold); font:normal 12px Arial,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .stat { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px; }
+    .stat strong { display:block; color:var(--gold); font-size:42px; line-height:1; margin-bottom:9px; }
+    .stat span { color:var(--muted); font-size:14px; }
+    .games { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .game { min-height:320px; border-radius:18px; overflow:hidden; position:relative; }
+    .game img { width:100%; height:100%; min-height:320px; object-fit:cover; }
+    .game::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(5,10,7,.9),transparent 72%); }
+    .game-caption { position:absolute; z-index:1; left:25px; bottom:22px; }
+    .game-caption h3 { font-size:27px; margin:0 0 4px; }
+    .game-caption p { margin:0; color:#d2d7cf; font-size:13px; }
+    .pricing { background:linear-gradient(135deg,#18251d,#101713 70%); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .price-card { max-width:850px; margin:0 auto; padding:36px; border:1px solid rgba(199,168,106,.35); border-radius:22px; background:rgba(255,255,255,.025); }
+    .price-top { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .price { color:var(--gold); font-size:clamp(42px,7vw,68px); font-weight:800; letter-spacing:-.05em; }
+    .price small { font-size:17px; color:var(--cream); letter-spacing:0; }
+    .price-card p { color:var(--muted); margin:8px 0 22px; }
+    .price-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+    .option { background:var(--panel); border-radius:13px; padding:18px; }
+    .option b { display:block; margin-bottom:5px; }
+    .option span { color:var(--muted); font-size:13px; }
+    .bar-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch; }
+    .bar-grid img { width:100%; height:100%; min-height:260px; object-fit:cover; border-radius:16px; }
+    .bar-copy { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:30px; }
+    .bar-copy h3 { margin:0 0 12px; font-size:27px; }
+    .bar-copy p { color:var(--muted); margin:0; }
+    .gallery { display:grid; grid-template-columns:1.25fr 1fr 1fr; grid-template-rows:220px 220px; gap:14px; }
+    .gallery img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
+    .gallery img:first-child { grid-row:span 2; }
+    .hours-address { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .info-card { padding:28px; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
+    .info-card h3 { margin:0 0 18px; font-size:23px; }
+    .hours-row { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); color:var(--muted); }
+    .hours-row:last-child { border:0; }
+    .hours-row b { color:var(--cream); white-space:nowrap; }
+    .address { color:var(--muted); margin:0 0 20px; }
+    .social { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px; background:#1b2c22; border:1px solid rgba(199,168,106,.25); border-radius:18px; }
+    .social h3 { margin:0 0 5px; font-size:24px; }
+    .social p { margin:0; color:var(--muted); font-size:14px; }
+    .accent-word { color:var(--gold); font-weight:800; }
+    .map-frame { overflow:hidden; border-radius:12px; border:1px solid var(--line); height:190px; background:var(--panel-2); }
+    .map-frame iframe { width:100%; height:100%; border:0; display:block; }
+    .social-info { display:flex; align-items:center; gap:17px; }
+    .social-emblem { width:76px; height:76px; object-fit:contain; border-radius:50%; background:#f4f0d7; flex:0 0 auto; }
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.from-left { transform:translateX(-34px); }
+    .reveal.from-right { transform:translateX(34px); }
+    .reveal.is-visible { opacity:1; transform:translate(0,0); }
+    .hero-content { animation:hero-arrive .9s ease both; }
+    @keyframes hero-arrive { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+
+    .hero-photo, .gallery img, .bar-grid img, .game img { cursor:zoom-in; }
+    .photo-lightbox { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(5,8,7,.94); opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease; }
+    .photo-lightbox.open { opacity:1; visibility:visible; }
+    .photo-lightbox img { display:block; max-width:min(1100px, 94vw); max-height:88vh; width:auto; height:auto; object-fit:contain; border-radius:10px; box-shadow:0 18px 70px rgba(0,0,0,.55); cursor:default; }
+    .lightbox-close { position:absolute; top:16px; right:20px; width:44px; height:44px; border:1px solid rgba(255,255,255,.35); border-radius:50%; color:#fff; background:rgba(255,255,255,.1); font-size:28px; line-height:1; cursor:pointer; }
+    body.lightbox-open { overflow:hidden; }
+    @media (max-width:600px) { .photo-lightbox { padding:12px; } .photo-lightbox img { max-width:96vw; max-height:82vh; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+    footer { padding:28px 0; color:#89958b; font-size:12px; border-top:1px solid var(--line); }
+    footer .foot { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .links { display:none; }
+      .nav { min-height:68px; }
+      .nav-cta { padding:11px 15px; font-size:12px; }
+      .hero { min-height:590px; }
+      .hero::before { background:linear-gradient(90deg,rgba(8,14,10,.88),rgba(8,14,10,.45)),linear-gradient(0deg,var(--bg),transparent 35%); }
+      .hero-content { padding:80px 0 90px; }
+      section { padding:65px 0; }
+      .stats { grid-template-columns:1fr; }
+      .games, .bar-grid, .hours-address { grid-template-columns:1fr; }
+      .price-card { padding:24px; }
+      .price-options { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:1fr 1fr; grid-template-rows:220px 160px; }
+      .gallery img:first-child { grid-row:auto; grid-column:span 2; }
+      .social { align-items:flex-start; flex-direction:column; }
+      .social-info { align-items:flex-start; }
+      .social-emblem { width:62px; height:62px; }
+      .map-frame { height:170px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Бильярдный клуб Ямбург">
+        <img src="assets/logo.webp" alt="Логотип БК Ямбург">
+        <span>БИЛЬЯРДНЫЙ КЛУБ<br>ЯМБУРГ</span>
+      </a>
+      <nav class="links" aria-label="Основная навигация">
+        <a href="#club">О клубе</a><a href="#games">Игра</a><a href="#price">Цены</a><a href="#bar">Бар</a><a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="tel:+79602777376">Забронировать</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-photo" src="assets/hall-main.webp" alt="Зал бильярдного клуба Ямбург">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Кингисепп · ул. Воровского, 26</div>
+        <h1>ВСТРЕЧАЕМСЯ<br>ЗА <span>БИЛЬЯРДОМ</span></h1>
+        <p>Девять столов, русский бильярд и пул, бар с напитками и снеками. Место для хорошей игры и вечера в приятной компании.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+79602777376">☎ Забронировать стол</a>
+          <a class="btn btn-outline" href="#price">Посмотреть цены</a>
+        </div>
+        <div class="hero-note"><b>7</b> столов русского бильярда &nbsp;·&nbsp; <b>2</b> стола пула</div>
+      </div>
+    </section>
+
+    <div class="quote">
+      <div class="wrap">
+        <blockquote>Нигде и ни в чём так не проявляется человеческий характер, как за бильярдным столом.</blockquote>
+        <cite>Л. Н. Толстой</cite>
+      </div>
+    </div>
+
+    <section id="club">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Бильярдный клуб «Ямбург»</div>
+          <h2>Пространство для игры и общения</h2>
+          <p>Выбирайте любимую игру, собирайте друзей и проводите время за бильярдным столом.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>7</strong><span>столов для русского бильярда</span></div>
+          <div class="stat"><strong>2</strong><span>стола для американского пула</span></div>
+          <div class="stat"><strong>9</strong><span>столов для вашей игры</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Выбирайте свою игру</div>
+          <h2>Русский бильярд или пул?</h2>
+          <p>В клубе доступны оба направления — можно выбрать любой свободный стол.</p>
+        </div>
+        <div class="games">
+          <article class="game">
+            <img src="assets/table-detail.webp" alt="Стол для русского бильярда">
+            <div class="game-caption"><h3>Русский бильярд</h3><p>7 игровых столов</p></div>
+          </article>
+          <article class="game">
+            <img src="assets/pool-balls.webp" alt="Шары для американского пула">
+            <div class="game-caption"><h3>Американский пул</h3><p>2 игровых стола</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="price">
+      <div class="wrap">
+        <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+          <div class="eyebrow">Просто и понятно</div>
+          <h2>Выбирайте удобный формат игры</h2>
+          <p>Один тариф для любого стола.</p>
+        </div>
+        <div class="price-card">
+          <div class="price-top">
+            <div><div class="eyebrow">Стоимость игры</div><div class="price">660 ₽ <small>/ час</small></div></div>
+          </div>
+          <p>Русский бильярд и пул — по единой цене.</p>
+          <div class="price-options">
+            <div class="option"><b>Почасовая игра</b><span>660 ₽ за каждый час игры.</span></div>
+            <div class="option"><b>Оплата по фактическому времени</b><span>Играйте столько, сколько хочется. Расчёт — после завершения игры, по времени игры.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bar">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Пауза между партиями</div>
+          <h2>Бар клуба</h2>
+          <p>В перерыве можно отдохнуть, взять <strong class="accent-word">напитки</strong> и <strong class="accent-word">снеки</strong> и продолжить вечер в комфортном темпе.</p>
+        </div>
+        <div class="bar-grid">
+          <img src="assets/bar-counter.webp" alt="Барная стойка бильярдного клуба">
+          <div class="bar-copy">
+            <h3>Не только игра</h3>
+            <p>В клубе есть бар с <strong class="accent-word">напитками</strong> и <strong class="accent-word">снеками</strong> — всё, чтобы провести за бильярдом больше приятного времени.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Атмосфера клуба</div><h2>Загляните внутрь</h2></div>
+        <div class="gallery">
+          <img src="assets/hall-wide.webp" alt="Бильярдный зал клуба">
+          <img src="assets/bar-area.webp" alt="Зона отдыха и бар">
+          <img src="assets/table-detail.webp" alt="Бильярдный стол">
+          <img src="assets/pool-balls.webp" alt="Бильярдные шары">
+          <img src="assets/bar-counter.webp" alt="Барная стойка">
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Ждём вас</div><h2>Приходите сыграть</h2><p>Забронируйте любой стол по телефону или приезжайте в клуб.</p></div>
+        <div class="hours-address">
+          <div class="info-card">
+            <h3>Время работы</h3>
+            <div class="hours-row"><span>Воскресенье – четверг</span><b>12:00–00:00</b></div>
+            <div class="hours-row"><span>Пятница – суббота</span><b>12:00–02:00</b></div>
+            <p style="color:var(--muted);font-size:12px;margin:17px 0 0">Ежедневно</p>
+          </div>
+          <div class="info-card">
+            <h3>Контакты</h3>
+            <p class="address">Кингисепп, ул. Воровского, д. 26, 4 этаж</p>
+            <div class="map-frame">
+              <iframe
+                src="https://maps.google.com/maps?q=%D0%9A%D0%B8%D0%BD%D0%B3%D0%B8%D1%81%D0%B5%D0%BF%D0%BF%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%92%D0%BE%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2026&output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                title="Карта: бильярдный клуб Ямбург, Кингисепп, улица Воровского, 26"></iframe>
+            </div>
+            <p style="margin:16px 0 18px"><a href="tel:+79602777376" style="color:var(--gold);font-size:22px;font-weight:700">+7 960 277-73-76</a></p>
+            <a class="btn btn-primary" href="tel:+79602777376">Позвонить и забронировать</a>
+            <a class="btn btn-outline" style="margin-top:10px" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Кингисепп%2C%20улица%20Воровского%2C%2026">Открыть карту</a>
+          </div>
+        </div>
+        <div class="social" style="margin-top:18px">
+          <div class="social-info">
+            <img class="social-emblem" src="assets/logo.webp" alt="Эмблема бильярдного клуба Ямбург">
+            <div><h3>Следите за новостями клуба</h3><p>Публикации, события и новости — в нашем сообществе ВКонтакте.</p></div>
+          </div>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://m.vk.ru/club35063452">Перейти во ВКонтакте ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><span>© Бильярдный клуб «Ямбург»</span><span>Кингисепп · ул. Воровского, 26</span></div>
+  </footer>
+  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Закрыть увеличенное фото">&times;</button>
+    <img src="" alt="Увеличенное фото клуба">
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const revealItems = document.querySelectorAll(
+        ".section-head, .stat, .game, .price-card, .bar-grid > *, .gallery img, .info-card, .social"
+      );
+      revealItems.forEach((item, index) => {
+        item.classList.add("reveal");
+        if (item.matches(".bar-grid > *")) {
+          item.classList.add(index % 2 === 0 ? "from-left" : "from-right");
+        }
+        item.style.transitionDelay = `${(index % 3) * 90}ms`;
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            } else {
+              entry.target.classList.remove("is-visible");
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -3% 0px" });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add("is-visible"));
+      }
+
+      // Увеличение фотографий по нажатию
+      const lightbox = document.getElementById("photoLightbox");
+      const lightboxImage = lightbox.querySelector("img");
+      const closeButton = lightbox.querySelector(".lightbox-close");
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("lightbox-open");
+        lightboxImage.src = "";
+      }
+
+      document.querySelectorAll("img:not(.social-emblem)").forEach(photo => {
+        photo.addEventListener("click", () => {
+          lightboxImage.src = photo.currentSrc || photo.src;
+          lightboxImage.alt = photo.alt || "Фотография клуба Ямбург";
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.classList.add("lightbox-open");
+        });
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && lightbox.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
